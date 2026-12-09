@@ -5,7 +5,7 @@
 > du menu principal, du pied de page et des articles du dépôt, donc il ne
 > peut pas diverger du site.
 >
-> Dernière génération : 2026-12-02.
+> Dernière génération : 2026-12-09.
 
 Ce document décrit le site **réel**. Le plan _souhaité_ est une décision
 d'équipe et se tient ailleurs.
@@ -29,8 +29,8 @@ flowchart LR
   g0 --> n1["Le risque de perte de contrôle<br/><small>/comprendre-le-risque</small>"]
   g0 --> n2["Ressources<br/><small>/ressources</small>"]
   g0 --> n3["La fresque des risques de l’IA<br/><small>/fresque</small>"]
-  g0 --> n4["Idées reçues<br/><small>/idees-recues</small>"]
-  g0 --> n5["Citations<br/><small>/citations</small>"]
+  g0 --> n4["Citations<br/><small>/citations</small>"]
+  g0 --> n5["Idées reçues<br/><small>/idees-recues</small>"]
   accueil --> g1["Agir"]
   g1 --> n6["Écrire à vos élus<br/><small>/ecrire-a-mes-elus</small>"]
   g1 --> n7["Signer l’appel<br/><small>/declaration</small>"]
@@ -106,8 +106,8 @@ flowchart LR
 | Le risque de perte de contrôle | `/comprendre-le-risque` |
 | Ressources                     | `/ressources`           |
 | La fresque des risques de l’IA | `/fresque`              |
-| Idées reçues                   | `/idees-recues`         |
 | Citations                      | `/citations`            |
+| Idées reçues                   | `/idees-recues`         |
 
 ### Agir
 
