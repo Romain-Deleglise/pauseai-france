@@ -965,12 +965,14 @@
 	}
 
 	/* Section : forme de Card (--radius-lg, --shadow-card ; au survol, filet
-	   orange et --shadow-raised). Son en-tête est un bandeau de la charte
-	   (--surface-sombre, texte --on-dark), ouvert ou fermé : fixe dans les
-	   deux thèmes, comme la brique Bandeau. */
+	   orange et --shadow-raised). Son en-tête est clair tant que la section
+	   est fermée, et devient le bandeau sombre de la charte à l'ouverture.
+	   La charte réserve --surface-sombre à un élément d'emphase, un par page
+	   (voir Bandeau.svelte, l'espace presse, « Comprendre le risque ») : sept
+	   aplats sombres empilés faisaient de cette page un autre site. */
 	.res-section {
 		min-width: 0;
-		border: 1px solid var(--surface-sombre);
+		border: 1px solid var(--border);
 		border-radius: var(--radius-lg);
 		background: var(--bg-card);
 		box-shadow: var(--shadow-card);
@@ -993,8 +995,11 @@
 		padding: 0.9rem 1.1rem;
 		list-style: none;
 		cursor: pointer;
-		background: var(--surface-sombre);
-		color: var(--on-dark);
+		background: var(--bg-subtle);
+		color: var(--text);
+		transition:
+			background 0.15s ease,
+			color 0.15s ease;
 	}
 
 	.res-summary::-webkit-details-marker {
@@ -1006,9 +1011,17 @@
 		outline-offset: -2px;
 	}
 
-	/* Section ouverte : le filet orange du bandeau, sous l'en-tête. */
+	/* Section ouverte : le bandeau de la charte, avec son filet orange.
+	   Sombre seulement ici, donc une seule fois à l'écran dans l'usage
+	   normal, puisqu'on ouvre une section à la fois. */
 	.res-section[open] > .res-summary {
+		background: var(--surface-sombre);
+		color: var(--on-dark);
 		box-shadow: inset 0 -3px 0 var(--brand);
+	}
+
+	.res-section[open] {
+		border-color: var(--surface-sombre);
 	}
 
 	.section-icon {
@@ -1038,7 +1051,7 @@
 		font-size: var(--pas-titre-carte);
 		line-height: 1.25;
 		margin: 0;
-		color: var(--on-dark);
+		color: inherit;
 		letter-spacing: -0.01em;
 	}
 
@@ -1048,7 +1061,7 @@
 		font-family: var(--font-body);
 		font-size: 0.9rem;
 		line-height: 1.45;
-		color: rgba(var(--on-dark-rgb), 0.78);
+		color: var(--text-2);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -1056,6 +1069,11 @@
 
 	.res-section[open] .section-intro {
 		white-space: normal;
+		color: rgba(var(--on-dark-rgb), 0.78);
+	}
+
+	.res-section[open] .chevron {
+		border-color: rgba(var(--on-dark-rgb), 0.3);
 	}
 
 	.chevron {
@@ -1066,8 +1084,8 @@
 		width: 2rem;
 		height: 2rem;
 		border-radius: 50%;
-		border: 1px solid rgba(var(--on-dark-rgb), 0.3);
-		color: var(--on-dark);
+		border: 1px solid var(--border);
+		color: inherit;
 		transition:
 			transform 0.2s ease,
 			background 0.2s ease,
