@@ -103,7 +103,24 @@ scanner serait perdu sans que personne le sache.
 Une erreur 503 n'est rendue que si **tout** ce qui a été tenté a échoué. Les
 journaux ne contiennent aucune donnée personnelle.
 
-## 7. Ce qui est protégé, et ce qui ne l'est pas
+## 7. Essayer sans faire de dégâts
+
+**Un aperçu Netlify écrit pour de vrai.** Un essai d'inscription crée un contact
+dans CiviCRM, une ligne dans la table Notion des inscriptions, et déclenche le
+message dans Discord #bienvenue. Ce n'est pas une maquette.
+
+Ce qui limite la casse pendant les essais :
+
+- `MAIL_REDIRECT_TO` détourne tous les e-mails vers une seule adresse ;
+- `MAIL_REDIRECT_EQUIPES_TO` ne détourne que ceux des équipes `@pauseia.fr`, et
+  la valeur `off` les supprime ;
+- les aperçus réservent dans un magasin de verrous séparé, donc **un créneau
+  réservé depuis un aperçu n'est jamais pris en production**.
+
+Rien n'efface en revanche le contact CiviCRM ni la ligne Notion : ils se
+suppriment à la main.
+
+## 8. Ce qui est protégé, et ce qui ne l'est pas
 
 Protégé : la double réservation d'un même créneau, le double envoi du formulaire
 (un verrou par adresse et par jour), le double clic sur l'annulation, les robots
