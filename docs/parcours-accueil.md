@@ -58,25 +58,16 @@ La règle tient dans `suiteDe()` (`src/lib/onboarding/parcours.ts`).
 ## 4. Le rendez-vous
 
 ```mermaid
-sequenceDiagram
-    participant V as Visiteur
-    participant S as Site
-    participant N as Notion
-    participant B as Verrou (Blobs)
-    participant M as Bénévole
-    V->>S: Ouvre /rejoindre/rendez-vous
-    S->>N: Permanences + contributeurs (cache 5 min)
-    S->>B: Créneaux déjà pris
-    S-->>V: Calendrier des 14 prochains jours
-    V->>S: Choisit un créneau
-    S->>B: Prend le verrou (écriture conditionnelle)
-    alt Verrou refusé
-        S-->>V: Créneau déjà pris, la liste se rafraîchit
-    else Verrou obtenu
-        S->>S: Crée la salle de visio
-        S->>M: Fiche + invitation + lien d'annulation
-        S->>V: Confirmation + invitation + lien d'annulation
-    end
+flowchart TD
+    A["Le visiteur ouvre la page de rendez-vous"] --> B["Créneaux des 14 prochains jours, lus dans Notion"]
+    B --> C["Moins ceux qui sont déjà pris"]
+    C --> D["Il choisit un créneau"]
+    D --> E{"Encore libre à cet instant ?"}
+    E -->|non| F["Déjà pris : la liste se rafraîchit"]
+    E -->|oui| G["Le créneau est verrouillé pour tout le monde"]
+    G --> H["Une salle de visio est créée"]
+    H --> I["Au bénévole : fiche, invitation, lien d'annulation"]
+    H --> J["Au visiteur : confirmation, visio, lien d'annulation"]
 ```
 
 Le verrou est une **écriture conditionnelle** : deux personnes qui cliquent à la
