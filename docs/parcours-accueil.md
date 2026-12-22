@@ -11,18 +11,18 @@ Le code vit dans `src/lib/onboarding/` (règles partagées navigateur et serveur
 
 ```mermaid
 flowchart TD
-    A[Formulaire /rejoindre ou /groupes-locaux] --> B[Écran 1 : coordonnées]
-    B -->|étape 1| C[CiviCRM : contact + groupe Bénévoles]
-    C --> D[Écran 2 : précisions]
-    D --> E[Écran 3 : Discord]
-    E -->|étape 2| F[Notion : une ligne complète]
-    F --> G[Discord #bienvenue, par automatisation Notion]
-    F --> H[E-mail de bienvenue au bénévole]
-    F --> I[Fiche à une équipe]
-    H --> J[Écran 4 : et maintenant ?]
-    J -->|groupe actif à 35 km ou moins| K[Le groupe écrit]
-    J -->|aucun groupe, en veut un| L[Choisir un créneau]
-    J -->|n'en veut pas| M[Discord]
+    A["Formulaire /rejoindre ou /groupes-locaux"] --> B["Écran 1 : coordonnées"]
+    B -->|étape 1| C["CiviCRM : contact et groupe Bénévoles"]
+    C --> D["Écran 2 : précisions"]
+    D --> E["Écran 3 : Discord"]
+    E -->|étape 2| F["Notion : une ligne complète"]
+    F --> G["Discord #bienvenue, par automatisation Notion"]
+    F --> H["E-mail de bienvenue au bénévole"]
+    F --> I["Fiche à une équipe"]
+    H --> J["Écran 4 : et maintenant ?"]
+    J -->|groupe actif à 35 km ou moins| K["Le groupe écrit"]
+    J -->|aucun groupe, en veut un| L["Choisir un créneau"]
+    J -->|n'en veut pas| M["Discord"]
 ```
 
 L'inscription envoie **toujours deux e-mails** : un au bénévole, un à une
@@ -32,13 +32,13 @@ L'inscription envoie **toujours deux e-mails** : un au bénévole, un à une
 
 ```mermaid
 flowchart LR
-    A[Ville saisie] --> B{Groupe actif<br/>à 35 km ou moins ?}
-    B -->|oui| C[ville@pauseia.fr]
-    B -->|non| D[onboarding@pauseia.fr]
-    C --> E{Référent·e ?}
+    A["Ville saisie"] --> B{"Groupe actif à 35 km ou moins ?"}
+    B -->|oui| C["ville@pauseia.fr"]
+    B -->|non| D["onboarding@pauseia.fr"]
+    C --> E{"Référent·e ?"}
     D --> E
-    E -->|oui| F[+ initiatives@pauseia.fr]
-    E -->|non| G[Destinataire seul]
+    E -->|oui| F["Et aussi initiatives@pauseia.fr"]
+    E -->|non| G["Destinataire seul"]
 ```
 
 La fiche dit aussi **ce qui a été promis au bénévole**, pour que l'équipe sache
@@ -87,11 +87,11 @@ deux en cas d'annulation, et s'efface au bout de trente jours.
 
 ```mermaid
 flowchart TD
-    A[Lien reçu par e-mail] --> B[Page d'annulation]
-    B -->|clic sur le bouton| C[Vérification du jeton signé]
+    A["Lien reçu par e-mail"] --> B[Page d'annulation]
+    B -->|clic sur le bouton| C["Vérification du jeton signé"]
     C -->|invalide ou périmé| D[« Ce lien n'est plus valable »]
-    C -->|valide| E[Créneau libéré]
-    E --> F[E-mail aux deux personnes]
+    C -->|valide| E["Créneau libéré"]
+    E --> F["E-mail aux deux personnes"]
     E --> G[Événement d'annulation : le rendez-vous quitte les agendas]
 ```
 
